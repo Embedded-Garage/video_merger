@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<info>
+	<id>video_merger</id>
+	<name>Video Merger</name>
+	<summary>Łączy filmy z folderu w jeden plik — z sortowaniem, wyborem klipów i ustawieniami kodeka</summary>
+	<description>
+	<![CDATA[Wybierz folder, posortuj i zaznacz klipy, ustaw kodek, rozdzielczość i jakość — Video Merger połączy je w tle za pomocą ffmpeg i zapisze wynik w Twoim Nextcloudzie.
+
+- Łączenie bez przekodowania, gdy klipy mają identyczne parametry (sekundy zamiast minut)
+- Przekodowanie do H.264 / H.265 / AV1 / VP9 (CPU, VAAPI lub NVENC)
+- Dopasowanie klipów pionowych: czarne pasy, rozmyte tło, przycięcie
+- Akcje w menu plików: „Połącz filmy z folderu…” i „Połącz zaznaczone filmy…”]]>
+	</description>
+	<version>1.0.0</version>
+	<licence>MIT</licence>
+	<author homepage="https://www.youtube.com/@EmbeddedGarage">Mikołaj Andrzejewski</author>
+	<namespace>VideoMerger</namespace>
+	<category>multimedia</category>
+	<category>tools</category>
+	<bugs>https://github.com/CHANGE_ME/video_merger/issues</bugs>
+	<dependencies>
+		<nextcloud min-version="31" max-version="35"/>
+	</dependencies>
+	<external-app>
+		<docker-install>
+			<registry>ghcr.io</registry>
+			<image>CHANGE_ME/video_merger</image>
+			<image-tag>latest</image-tag>
+		</docker-install>
+		<environment-variables>
+			<variable>
+				<name>VM_MAX_PARALLEL_JOBS</name>
+				<display-name>Równoległe renderowania</display-name>
+				<description>Ile zadań może renderować się jednocześnie (domyślnie 1)</description>
+				<default>1</default>
+			</variable>
+			<variable>
+				<name>FFMPEG_THREADS</name>
+				<display-name>Wątki ffmpeg</display-name>
+				<description>Limit wątków CPU dla ffmpeg (puste = wszystkie)</description>
+			</variable>
+		</environment-variables>
+		<routes>
+			<route>
+				<url>^\/?img\/.*</url>
+				<verb>GET</verb>
+				<access_level>USER</access_level>
+				<headers_to_exclude>[]</headers_to_exclude>
+			</route>
+			<route>
+				<url>^\/?js\/.*</url>
+				<verb>GET</verb>
+				<access_level>USER</access_level>
+				<headers_to_exclude>[]</headers_to_exclude>
+			</route>
+			<route>
+				<url>^\/?api\/.*</url>
+				<verb>GET,POST,PUT,DELETE</verb>
+				<access_level>USER</access_level>
+				<headers_to_exclude>[]</headers_to_exclude>
+			</route>
+		</routes>
+	</external-app>
+</info>
